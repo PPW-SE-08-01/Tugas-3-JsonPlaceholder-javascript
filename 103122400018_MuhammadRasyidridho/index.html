@@ -1,0 +1,118 @@
+<!doctype html>
+<!-- Watermark: NIM: 103122400018 | Nama: Muhammad Rasyid Ridho -->
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fetch API | Muhammad Rasyid Ridho</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="mobile-header">
+      <span class="mobile-title">Fetch API</span>
+      <button id="menu-btn" class="menu-btn" type="button" aria-label="Menu">
+        &#9776;
+      </button>
+    </header>
+    <div id="overlay" class="overlay" hidden></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <div>
+          <p class="brand-name">Muhammad Rasyid</p>
+          <p class="brand-nim">103122400018</p>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Metode HTTP">
+        <p class="nav-label">Menu</p>
+        <button class="nav-link" data-view="get" aria-current="page">GET</button>
+        <button class="nav-link" data-view="post">POST</button>
+        <button class="nav-link" data-view="put">PUT</button>
+        <button class="nav-link" data-view="delete">DELETE</button>
+        <button class="nav-link" data-view="response">Response</button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="container">
+        <header class="page-header">
+          <p class="eyebrow">Tugas 3</p>
+          <h1>JSON Placeholder Fetch API</h1>
+        </header>
+
+
+        <section id="view-get" class="view">
+          <div class="row-between">
+            <h2>GET &mdash; Posts</h2>
+            
+          </div>
+          <div class="toolbar">
+            <input
+              id="search"
+              class="input"
+              type="search"
+              placeholder="Cari judul atau isi..."
+            />
+            <select id="limit" class="input select-sm" aria-label="Limit">
+              <option value="6">6</option>
+              <option value="12" selected>12</option>
+              <option value="100">Semua</option>
+            </select>
+            <button id="btn-refresh" class="btn btn-primary" type="button">
+              Muat Data
+            </button>
+          </div>
+          <p id="summary" class="muted"></p>
+          <div id="posts" class="grid"></div>
+        </section>
+
+        <!-- POST -->
+        <section id="view-post" class="view" hidden>
+          <h2>POST &mdash; Tambah Post</h2>
+          <form id="form-post" class="card form">
+            <input id="post-user" class="input" type="number" min="1" value="1" placeholder="User ID" required />
+            <input id="post-title" class="input" type="text" placeholder="Judul post" required />
+            <textarea id="post-body" class="input" rows="4" placeholder="Isi post" required></textarea>
+            <button class="btn btn-primary" type="submit">Kirim (POST)</button>
+          </form>
+        </section>
+
+        <!-- PUT -->
+        <section id="view-put" class="view" hidden>
+          <h2>PUT &mdash; Perbarui Post</h2>
+          <form id="form-put" class="card form">
+            <div class="row">
+              <input id="put-id" class="input" type="number" min="1" value="1" placeholder="Post ID" required />
+              <input id="put-user" class="input" type="number" min="1" value="1" placeholder="User ID" required />
+            </div>
+            <input id="put-title" class="input" type="text" placeholder="Judul baru" required />
+            <textarea id="put-body" class="input" rows="4" placeholder="Isi baru" required></textarea>
+            <button class="btn btn-primary" type="submit">Perbarui (PUT)</button>
+          </form>
+        </section>
+
+        <!-- DELETE -->
+        <section id="view-delete" class="view" hidden>
+          <h2>DELETE &mdash; Hapus Post</h2>
+          <form id="form-delete" class="card form">
+            <input id="delete-id" class="input" type="number" min="1" value="1" placeholder="Post ID yang dihapus" required />
+            <p class="muted">Post akan dihapus dari tampilan lokal setelah API merespons.</p>
+            <button class="btn btn-primary" type="submit">Hapus (DELETE)</button>
+          </form>
+        </section>
+
+        <!-- RESPONSE -->
+        <section id="view-response" class="view" hidden>
+          <div class="row-between">
+            <h2>Response API</h2>
+            <span id="resp-meta" class="muted">Belum ada request</span>
+          </div>
+          <pre id="resp-json" class="json">// Hasil respons akan muncul di sini</pre>
+        </section>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
