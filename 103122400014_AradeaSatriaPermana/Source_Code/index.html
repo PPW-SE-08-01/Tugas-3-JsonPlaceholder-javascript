@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tugas 3 PPW — Fetch API &amp; Async/Await (JSONPlaceholder)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-inner">
+      <div>
+        <span class="eyebrow">Praktikum Pemrograman Web &bull; Tugas 3</span>
+        <h1>Fetch API &amp; Asynchronous JavaScript</h1>
+        <p class="subtitle">
+          Eksplorasi metode HTTP <strong>GET</strong>, <strong>POST</strong>, <strong>PUT</strong>, dan
+          <strong>DELETE</strong> menggunakan <code>async/await</code> dengan API
+          <a href="https://jsonplaceholder.typicode.com/" target="_blank" rel="noopener noreferrer">JSONPlaceholder</a>.
+        </p>
+      </div>
+      <div class="identity-card">
+        <div class="identity-row">
+          <span class="label">Nama</span>
+          <span class="value">Aradea Satria Permana</span>
+        </div>
+        <div class="identity-row">
+          <span class="label">NIM</span>
+          <span class="value">103122400014</span>
+        </div>
+        <div class="identity-row">
+          <span class="label">Endpoint</span>
+          <span class="value mono">/posts</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- Status Checklist Metode HTTP -->
+    <section class="card status-strip" aria-label="Status Pengujian Metode HTTP">
+      <div class="status-strip-title">
+        <h2>Status Pengujian Metode HTTP</h2>
+        <p>Indikator otomatis menyala saat setiap metode berhasil dijalankan.</p>
+      </div>
+      <div class="method-checklist">
+        <div class="check-pill" id="check-GET">
+          <span class="badge badge-get">GET</span>
+          <span class="check-state">Belum dicoba</span>
+        </div>
+        <div class="check-pill" id="check-POST">
+          <span class="badge badge-post">POST</span>
+          <span class="check-state">Belum dicoba</span>
+        </div>
+        <div class="check-pill" id="check-PUT">
+          <span class="badge badge-put">PUT</span>
+          <span class="check-state">Belum dicoba</span>
+        </div>
+        <div class="check-pill" id="check-DELETE">
+          <span class="badge badge-delete">DELETE</span>
+          <span class="check-state">Belum dicoba</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grid Kontrol CRUD + Inspector -->
+    <section class="workspace-grid">
+      <!-- Panel Kiri: Form CRUD (GET, POST, PUT, DELETE) -->
+      <div class="card control-panel">
+        <div class="tabs" role="tablist" aria-label="Pilih Metode HTTP">
+          <button class="tab-btn active" data-tab="get" role="tab" aria-selected="true">
+            <span class="badge badge-get">GET</span> Ambil Data
+          </button>
+          <button class="tab-btn" data-tab="post" role="tab" aria-selected="false">
+            <span class="badge badge-post">POST</span> Tambah Data
+          </button>
+          <button class="tab-btn" data-tab="put" role="tab" aria-selected="false">
+            <span class="badge badge-put">PUT</span> Perbarui Data
+          </button>
+          <button class="tab-btn" data-tab="delete" role="tab" aria-selected="false">
+            <span class="badge badge-delete">DELETE</span> Hapus Data
+          </button>
+        </div>
+
+        <!-- TAB GET -->
+        <div class="tab-panel active" id="panel-get" role="tabpanel">
+          <h3>Ambil Daftar Post (GET)</h3>
+          <p class="panel-desc">
+            Mengambil data dari <code>GET /posts</code> menggunakan <code>fetch()</code> dan menampilkannya ke DOM dengan <code>Array.prototype.map()</code>.
+          </p>
+          <form id="form-get" class="api-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="get-limit">Jumlah Data (<code>_limit</code>)</label>
+                <select id="get-limit">
+                  <option value="5">5 Post</option>
+                  <option value="8" selected>8 Post</option>
+                  <option value="12">12 Post</option>
+                  <option value="20">20 Post</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="get-id">Atau Ambil Spesifik ID (Opsional)</label>
+                <input type="number" id="get-id" min="1" max="100" placeholder="Kosongkan untuk daftar post" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-get" id="btn-get">Jalankan GET Request</button>
+              <button type="button" class="btn btn-secondary" id="btn-reset-get">Reset Filter</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- TAB POST -->
+        <div class="tab-panel" id="panel-post" role="tabpanel">
+          <h3>Tambah Post Baru (POST)</h3>
+          <p class="panel-desc">
+            Mengirim data JSON baru ke <code>POST /posts</code> dan menambahkan hasilnya langsung ke tampilan daftar post.
+          </p>
+          <form id="form-post" class="api-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="post-user-id">User ID</label>
+                <input type="number" id="post-user-id" min="1" max="10" value="1" required />
+              </div>
+              <div class="form-group">
+                <label for="post-title">Judul Post (<code>title</code>)</label>
+                <input type="text" id="post-title" placeholder="Contoh: Belajar Fetch API Async/Await" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="post-body">Isi Konten (<code>body</code>)</label>
+              <textarea id="post-body" rows="3" placeholder="Tuliskan isi konten post di sini..." required></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-post" id="btn-post">Kirim POST Request</button>
+              <button type="button" class="btn btn-secondary" id="btn-fill-post">Isi Contoh Data</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- TAB PUT -->
+        <div class="tab-panel" id="panel-put" role="tabpanel">
+          <h3>Perbarui Data Post (PUT)</h3>
+          <p class="panel-desc">
+            Memperbarui seluruh field data pada <code>PUT /posts/:id</code>. Anda juga bisa klik tombol <strong>Edit (PUT)</strong> pada kartu post di bawah.
+          </p>
+          <form id="form-put" class="api-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="put-id">Post ID</label>
+                <input type="number" id="put-id" min="1" max="100" value="1" required />
+              </div>
+              <div class="form-group">
+                <label for="put-user-id">User ID</label>
+                <input type="number" id="put-user-id" min="1" max="10" value="1" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="put-title">Judul Baru (<code>title</code>)</label>
+              <input type="text" id="put-title" placeholder="Masukkan judul baru..." required />
+            </div>
+            <div class="form-group">
+              <label for="put-body">Isi Konten Baru (<code>body</code>)</label>
+              <textarea id="put-body" rows="3" placeholder="Masukkan isi konten baru..." required></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-put" id="btn-put">Kirim PUT Request</button>
+              <button type="button" class="btn btn-secondary" id="btn-fill-put">Isi Contoh Update</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- TAB DELETE -->
+        <div class="tab-panel" id="panel-delete" role="tabpanel">
+          <h3>Hapus Data Post (DELETE)</h3>
+          <p class="panel-desc">
+            Menghapus resource pada <code>DELETE /posts/:id</code> dan menghapus kartu post terkait dari DOM.
+          </p>
+          <form id="form-delete" class="api-form">
+            <div class="form-group">
+              <label for="delete-id">Post ID yang Akan Dihapus</label>
+              <input type="number" id="delete-id" min="1" value="1" required />
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-delete" id="btn-delete">Kirim DELETE Request</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Panel Kanan: API Response Inspector -->
+      <div class="card inspector-panel">
+        <div class="inspector-header">
+          <div>
+            <h2>Inspector Respons API</h2>
+            <p class="inspector-sub">Detail request terakhir &amp; JSON respons mentah</p>
+          </div>
+          <span class="status-code" id="res-status">Menunggu...</span>
+        </div>
+
+        <div class="meta-bar">
+          <span class="badge badge-neutral" id="res-method">—</span>
+          <code class="endpoint-url" id="res-url">https://jsonplaceholder.typicode.com/posts</code>
+          <span class="duration" id="res-duration">0 ms</span>
+        </div>
+
+        <pre class="json-viewer" id="res-json">{
+  "info": "Klik tombol metode HTTP untuk melihat respons API secara langsung."
+}</pre>
+
+        <div class="history-section">
+          <div class="history-header">
+            <h3>Riwayat Request</h3>
+            <button type="button" class="link-btn" id="btn-clear-history">Bersihkan</button>
+          </div>
+          <ul class="history-list" id="request-history">
+            <li class="history-empty">Belum ada request tercatat.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daftar Data Hasil Mapping ke DOM -->
+    <section class="posts-section">
+      <div class="section-header">
+        <div>
+          <h2>Daftar Data Posts (Hasil Mapping DOM)</h2>
+          <p class="section-sub">
+            Menampilkan <strong id="posts-count">0</strong> data hasil mapping menggunakan <code>Array.map()</code>.
+          </p>
+        </div>
+        <div class="section-tools">
+          <input type="search" id="search-posts" placeholder="Cari judul atau isi post..." aria-label="Cari post" />
+          <button type="button" class="btn btn-get btn-sm" id="btn-refresh-posts">Muat Ulang (GET)</button>
+        </div>
+      </div>
+
+      <div id="loading-indicator" class="loading-box hidden" role="status" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Memproses request ke JSONPlaceholder...</span>
+      </div>
+
+      <div id="posts-grid" class="posts-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div id="toast-container" class="toast-container" aria-live="assertive"></div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>
+        Tugas Praktikum Pemrograman Web — Fetch API &amp; Async/Await &bull; Sumber API:
+        <a href="https://jsonplaceholder.typicode.com/" target="_blank" rel="noopener noreferrer">JSONPlaceholder</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
