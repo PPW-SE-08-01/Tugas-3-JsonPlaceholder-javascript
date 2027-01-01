@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas 3 Fetch API - 103122400031 - Ghina Hasna Putri Tinimada</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-text">
+                <h1>Tugas 3 — Fetch API &amp; CRUD Todo</h1>
+                <p class="subtitle">Implementasi metode HTTP (GET, POST, PUT, PATCH, DELETE) pada endpoint JSONPlaceholder <code>/todos</code></p>
+            </div>
+            <div class="student-info">
+                <span>Nama: <strong>Ghina Hasna Putri Tinimada</strong></span>
+                <span>NIM: <strong>103122400031</strong></span>
+            </div>
+        </header>
+
+        <main class="grid-layout">
+            <!-- 1. GET -->
+            <section class="panel panel-wide" id="sectionGet">
+                <div class="panel-head">
+                    <div>
+                        <h2>GET — Ambil Data Todo</h2>
+                        <p class="panel-desc">Ambil satu todo berdasarkan ID atau muat beberapa todo sekaligus dari server.</p>
+                    </div>
+                    <span class="badge badge-get">GET</span>
+                </div>
+
+                <form id="getForm" class="inline-form">
+                    <div class="field field-compact">
+                        <label for="getId">ID Todo (1–200)</label>
+                        <input type="number" id="getId" value="1" min="1" max="200" required>
+                    </div>
+                    <div class="button-group">
+                        <button type="submit" class="btn btn-get">Ambil 1 Data</button>
+                        <button type="button" id="loadListBtn" class="btn btn-outline">Muat 6 Todo</button>
+                    </div>
+                </form>
+
+                <div id="getOutput" class="result-area" aria-live="polite"></div>
+            </section>
+
+            <!-- 2. POST -->
+            <section class="panel" id="sectionPost">
+                <div class="panel-head">
+                    <div>
+                        <h2>POST — Tambah Todo</h2>
+                        <p class="panel-desc">Kirim data tugas baru ke endpoint <code>/todos</code>.</p>
+                    </div>
+                    <span class="badge badge-post">POST</span>
+                </div>
+
+                <form id="postForm" class="stack-form">
+                    <div class="field">
+                        <label for="postTitle">Judul Tugas</label>
+                        <input type="text" id="postTitle" placeholder="Contoh: Belajar Fetch API" value="lagi belajar" required>
+                    </div>
+                    <div class="form-two-col">
+                        <div class="field">
+                            <label for="postUserId">User ID</label>
+                            <input type="number" id="postUserId" value="1" min="1" required>
+                        </div>
+                        <div class="field field-checkbox">
+                            <label for="postCompleted" class="checkbox-label">
+                                <input type="checkbox" id="postCompleted">
+                                <span>Sudah selesai</span>
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-post">Tambah Data (POST)</button>
+                </form>
+
+                <div id="postOutput" class="result-area" aria-live="polite"></div>
+            </section>
+
+            <!-- 3. PUT -->
+            <section class="panel" id="sectionPut">
+                <div class="panel-head">
+                    <div>
+                        <h2>PUT — Perbarui Semua Data</h2>
+                        <p class="panel-desc">Ganti seluruh isi todo berdasarkan ID pada <code>/todos/{id}</code>.</p>
+                    </div>
+                    <span class="badge badge-put">PUT</span>
+                </div>
+
+                <form id="putForm" class="stack-form">
+                    <div class="form-two-col">
+                        <div class="field">
+                            <label for="putId">ID Todo</label>
+                            <input type="number" id="putId" value="1" min="1" max="200" required>
+                        </div>
+                        <div class="field">
+                            <label for="putUserId">User ID</label>
+                            <input type="number" id="putUserId" value="1" min="1" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="putTitle">Judul Baru</label>
+                        <input type="text" id="putTitle" placeholder="Masukkan judul baru" value="Laporan Praktikum Modul 5 Selesai" required>
+                    </div>
+                    <div class="field">
+                        <label for="putCompleted" class="checkbox-label">
+                            <input type="checkbox" id="putCompleted" checked>
+                            <span>Status: Selesai</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-put">Perbarui Data (PUT)</button>
+                </form>
+
+                <div id="putOutput" class="result-area" aria-live="polite"></div>
+            </section>
+
+            <!-- 4. PATCH -->
+            <section class="panel" id="sectionPatch">
+                <div class="panel-head">
+                    <div>
+                        <h2>PATCH — Ubah Status Saja</h2>
+                        <p class="panel-desc">Perbarui sebagian properti (<code>completed</code>) tanpa mengirim semua field.</p>
+                    </div>
+                    <span class="badge badge-patch">PATCH</span>
+                </div>
+
+                <form id="patchForm" class="stack-form">
+                    <div class="field">
+                        <label for="patchId">ID Todo</label>
+                        <input type="number" id="patchId" value="1" min="1" max="200" required>
+                    </div>
+                    <div class="field">
+                        <label for="patchStatus">Status Baru</label>
+                        <select id="patchStatus">
+                            <option value="true">Selesai (true)</option>
+                            <option value="false">Belum Selesai (false)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-patch">Ubah Status (PATCH)</button>
+                </form>
+
+                <div id="patchOutput" class="result-area" aria-live="polite"></div>
+            </section>
+
+            <!-- 5. DELETE -->
+            <section class="panel" id="sectionDelete">
+                <div class="panel-head">
+                    <div>
+                        <h2>DELETE — Hapus Todo</h2>
+                        <p class="panel-desc">Kirim permintaan hapus data berdasarkan ID ke <code>/todos/{id}</code>.</p>
+                    </div>
+                    <span class="badge badge-delete">DELETE</span>
+                </div>
+
+                <form id="deleteForm" class="stack-form">
+                    <div class="field">
+                        <label for="deleteId">ID Todo yang Dihapus</label>
+                        <input type="number" id="deleteId" value="1" min="1" max="200" required>
+                    </div>
+                    <button type="submit" class="btn btn-delete">Hapus Data (DELETE)</button>
+                </form>
+
+                <div id="deleteOutput" class="result-area" aria-live="polite"></div>
+            </section>
+
+            <!-- 6. RESPONS API -->
+            <section class="panel panel-wide panel-response" id="sectionResponse">
+                <div class="panel-head">
+                    <div>
+                        <h2>Respons API (JSON)</h2>
+                        <p class="panel-desc">Menampilkan method, URL, status HTTP, dan hasil JSON terbaru dari JSONPlaceholder.</p>
+                    </div>
+                    <span id="statusBadge" class="status-badge">Menunggu Request</span>
+                </div>
+
+                <div class="response-meta">
+                    <span><strong id="metaMethod">-</strong></span>
+                    <code id="metaUrl">-</code>
+                </div>
+                <pre id="rawResponse">// Hasil JSON dari server akan tampil di sini...</pre>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Praktikum Perancangan dan Pemrograman Web &bull; Ghina Hasna Putri Tinimada (103122400031)</p>
+            <p>Sumber API: <a href="https://jsonplaceholder.typicode.com" target="_blank" rel="noopener">JSONPlaceholder</a> (simulasi / tidak tersimpan permanen)</p>
+        </footer>
+    </div>
+</body>
+</html>
