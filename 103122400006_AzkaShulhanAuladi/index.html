@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tugas 3 - Fetch API JSONPlaceholder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tugas 3: Fetch API &amp; Async/Await</h1>
+      <p>Implementasi metode HTTP <strong>GET, POST, PUT, dan DELETE</strong> menggunakan JSONPlaceholder API.</p>
+    </header>
+
+    <!-- Panel Kontrol HTTP Methods -->
+    <section class="card">
+      <h2>Panel Uji Metode HTTP</h2>
+      <div class="form-group">
+        <label for="postTitle">Judul Post (untuk POST / PUT)</label>
+        <input type="text" id="postTitle" placeholder="Contoh: Belajar Fetch API JavaScript" />
+      </div>
+      <div class="form-group">
+        <label for="postBody">Isi Post (untuk POST / PUT)</label>
+        <textarea id="postBody" rows="3" placeholder="Contoh: Mencoba GET, POST, PUT, dan DELETE dengan async/await."></textarea>
+      </div>
+      <div class="form-group">
+        <label for="postId">ID Post (untuk PUT / DELETE)</label>
+        <input type="number" id="postId" value="1" min="1" max="100" />
+      </div>
+
+      <div class="btn-group">
+        <button id="btnGet" class="btn btn-get">GET Data</button>
+        <button id="btnPost" class="btn btn-post">POST Data</button>
+        <button id="btnPut" class="btn btn-put">PUT Update</button>
+        <button id="btnDelete" class="btn btn-delete">DELETE Data</button>
+      </div>
+    </section>
+
+    <!-- Panel Log / Respons API -->
+    <section class="card">
+      <h2>Hasil Respons API</h2>
+      <div id="statusBadge" class="status-badge">Menunggu aksi...</div>
+      <pre id="apiResponse" class="response-box">Klik salah satu tombol di atas untuk melihat respons JSON dari API.</pre>
+    </section>
+
+    <!-- Panel Daftar Data (Hasil Mapping DOM) -->
+    <section class="card">
+      <h2>Daftar Data Posts (DOM Mapping)</h2>
+      <div id="postsList" class="posts-grid">
+        <p class="muted">Data belum dimuat. Klik tombol <strong>GET Data</strong> untuk menampilkan daftar post.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>Azka Shulhan Auladi (103122400006) — SE-08-01</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
