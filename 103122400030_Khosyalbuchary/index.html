@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Playground | Khosy Al Buchary</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col">
+
+    <!-- Topbar -->
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-400 flex items-center justify-center font-bold text-slate-950 shadow-lg shadow-indigo-500/20">
+                    KB
+                </div>
+                <div>
+                    <h1 class="text-base font-bold tracking-tight leading-none">JSONPlaceholder Console</h1>
+                    <p class="text-xs text-slate-400 mt-1">Khosy Al Buchary &bull; 103122400030</p>
+                </div>
+            </div>
+            <div class="text-xs font-mono bg-slate-950 border border-slate-800 px-3 py-1.5 rounded-lg text-slate-300">
+                <span class="text-emerald-400">●</span> https://jsonplaceholder.typicode.com/posts
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="max-w-7xl w-full mx-auto px-6 py-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Sidebar Navigation -->
+        <aside class="lg:col-span-3 space-y-2">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 px-3 mb-2">Endpoints</p>
+
+            <button onclick="selectMethod('GET')" id="nav-GET"
+                    class="nav-item w-full flex items-center justify-between px-4 py-3 rounded-xl bg-indigo-500/15 border border-indigo-500/40 text-indigo-300 transition">
+                <span class="text-sm font-medium">List Posts</span>
+                <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">GET</span>
+            </button>
+
+            <button onclick="selectMethod('POST')" id="nav-POST"
+                    class="nav-item w-full flex items-center justify-between px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-slate-200 hover:bg-slate-800/70 transition">
+                <span class="text-sm font-medium">Create Post</span>
+                <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">POST</span>
+            </button>
+
+            <button onclick="selectMethod('PUT')" id="nav-PUT"
+                    class="nav-item w-full flex items-center justify-between px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-slate-200 hover:bg-slate-800/70 transition">
+                <span class="text-sm font-medium">Update Post</span>
+                <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">PUT</span>
+            </button>
+
+            <button onclick="selectMethod('DELETE')" id="nav-DELETE"
+                    class="nav-item w-full flex items-center justify-between px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-slate-200 hover:bg-slate-800/70 transition">
+                <span class="text-sm font-medium">Delete Post</span>
+                <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">DELETE</span>
+            </button>
+
+            <div class="mt-6 p-4 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-400 space-y-1.5">
+                <p class="font-semibold text-slate-200">Info</p>
+                <p>Klik salah satu method di atas, isi parameter yang diperlukan, lalu tekan tombol <strong class="text-slate-200">Send Request</strong>.</p>
+            </div>
+        </aside>
+
+        <!-- Workspace (Split View) -->
+        <main class="lg:col-span-9 grid grid-cols-1 xl:grid-cols-2 gap-6">
+
+            <!-- Left Column: Request Builder -->
+            <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col gap-5 h-fit">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                    <div>
+                        <span id="req-badge" class="text-[11px] font-mono font-bold px-2.5 py-1 rounded bg-sky-500/20 text-sky-300">GET</span>
+                        <h2 id="req-title" class="text-lg font-bold mt-2">Ambil Daftar Postingan</h2>
+                        <p id="req-endpoint" class="text-xs font-mono text-slate-400 mt-0.5">/posts?_limit=3</p>
+                    </div>
+                </div>
+
+                <!-- Dynamic Forms -->
+                <div id="form-GET" class="method-form space-y-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1.5">Jumlah Data (Limit)</label>
+                        <input type="number" id="get-limit" value="3" min="1" max="10"
+                               class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <button onclick="sendGet()"
+                            class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition">
+                        Send Request (GET)
+                    </button>
+                </div>
+
+                <form id="form-POST" onsubmit="sendPost(event)" class="method-form hidden space-y-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1.5">Judul Post</label>
+                        <input type="text" id="post-title" required placeholder="Masukkan judul baru..."
+                               class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1.5">User ID</label>
+                        <input type="number" id="post-userId" required value="1" min="1"
+                               class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1.5">Isi Konten</label>
+                        <textarea id="post-body" required rows="3" placeholder="Tulis isi postingan..."
+                                  class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500"></textarea>
+                    </div>
+                    <button type="submit"
+                            class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition">
+                        Send Request (POST)
+                    </button>
+                </form>
+
+                <form id="form-PUT" onsubmit="sendPut(event)" class="method-form hidden space-y-4">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 mb-1.5">Target Post ID</label>
+                            <input type="number" id="put-id" required value="1" min="1"
+                                   class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 mb-1.5">User ID</label>
+                            <input type="number" id="put-userId" required value="1" min="1"
+                                   class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-amber-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1.5">Judul Baru</label>
+                        <input type="text" id="put-title" required placeholder="Perbarui judul..."
+                               class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1.5">Isi Baru</label>
+                        <textarea id="put-body" required rows="3" placeholder="Perbarui isi konten..."
+                                  class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-amber-500"></textarea>
+                    </div>
+                    <button type="submit"
+                            class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition">
+                        Send Request (PUT)
+                    </button>
+                </form>
+
+                <form id="form-DELETE" onsubmit="sendDelete(event)" class="method-form hidden space-y-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1.5">ID Post yang akan dihapus</label>
+                        <input type="number" id="delete-id" required value="1" min="1"
+                               class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-rose-500">
+                    </div>
+                    <button type="submit"
+                            class="w-full py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-slate-950 font-semibold text-sm transition">
+                        Send Request (DELETE)
+                    </button>
+                </form>
+            </section>
+
+            <!-- Right Column: Response Inspector -->
+            <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col gap-4">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                    <h2 class="text-sm font-bold text-slate-200">Response Output</h2>
+                    <div class="flex items-center gap-2 text-xs font-mono">
+                        <span id="res-status" class="px-2.5 py-0.5 rounded bg-slate-800 text-slate-400">Waiting</span>
+                        <span id="res-time" class="px-2.5 py-0.5 rounded bg-slate-800 text-slate-400">-- ms</span>
+                    </div>
+                </div>
+
+                <!-- Summary Cards / Preview -->
+                <div id="res-preview" class="text-sm text-slate-400">
+                    Belum ada request yang dikirim.
+                </div>
+
+                <!-- Raw JSON Box -->
+                <div class="flex-1 flex flex-col min-h-[220px]">
+                    <p class="text-[11px] font-mono uppercase text-slate-500 mb-2">Raw JSON</p>
+                    <pre id="res-json" class="flex-1 bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs font-mono text-emerald-300 overflow-auto max-h-[360px]">// Response JSON akan muncul di sini...</pre>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
